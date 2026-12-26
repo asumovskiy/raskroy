@@ -1,0 +1,19 @@
+{
+  "name": "raskroy-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "check": "prettier --check \"src/raskroy/web/*.{html,css,js}\" \"tests/*.mjs\" \"*.mjs\"",
+    "format": "prettier --write \"src/raskroy/web/*.{html,css,js}\" \"tests/*.mjs\" \"*.mjs\""
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/golos-text": "6.0.0",
+    "@fontsource/pt-mono": "6.0.0",
+    "@playwright/test": "1.66.1",
+    "prettier": "3.10.3",
+    "pyodide": "314.0.8"
+  }
+}

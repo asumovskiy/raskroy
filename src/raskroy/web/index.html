@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ru" data-engine="native">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#142b46" />
+    <meta
+      name="description"
+      content="Составьте карту раскроя листа с учётом пропила и направления волокон. Проверьте порядок резов, остатки и размеры деталей перед печатью."
+    />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./paper.css" />
+    <title>Раскрой — карта листа и порядок резов</title>
+    <script type="module" src="./workshop.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol viewBox="0 0 24 24" id="help">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 2.8M12 17h.01" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="chevron">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="left"><path d="m15 6-6 6 6 6" /></symbol>
+      <symbol viewBox="0 0 24 24" id="right"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol viewBox="0 0 24 24" id="folder">
+        <path
+          d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 20l3-9h16l-3 9H3Z"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="download">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="printer">
+        <path d="M6 8V3h12v5M6 17H3V8h18v9h-3m-12-3h12v7H6zm11-3h1" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="plus">
+        <path d="M5 12h14M12 5v14" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="minus"><path d="M5 12h14" /></symbol>
+      <symbol viewBox="0 0 24 24" id="fit">
+        <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M8 9h8v6H8z" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="x">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="lock">
+        <rect x="5" y="10" width="14" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="rotate">
+        <path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 2.5 8" />
+        <path d="m12 8 4 4-4 4-4-4z" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="tick"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol viewBox="0 0 24 24" id="play">
+        <path d="M7 4v16l13-8z" fill="currentColor" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="stop">
+        <path d="M8 5v14M16 5v14" stroke-width="4" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="undo">
+        <path
+          d="M4 11h10a6 6 0 0 1 0 12M9 6l-5 5 5 5"
+          transform="translate(0 -2)"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="split">
+        <rect x="3" y="5" width="18" height="14" rx="1" />
+        <path d="M12 5v14M3 12h9" />
+      </symbol>
+    </svg>
+    <header>
+      <h1><img src="./mark.svg" alt="" width="38" height="38" />Раскрой</h1>
+      <div class="project">
+        <input
+          id="title"
+          type="text"
+          maxlength="60"
+          aria-label="Название проекта"
+          value="Тумба для винила"
+          title="Изменить название проекта"
+        />
+        <button
+          id="projects"
+          aria-label="Другие примеры и новый проект"
+          title="Другие примеры и новый проект"
+        >
+          <svg><use href="#chevron" /></svg>
+        </button>
+      </div>
+      <div class="tools">
+        <button id="about" aria-label="Справка" title="Справка">
+          <svg><use href="#help" /></svg>
+        </button>
+        <input
+          type="file"
+          id="file"
+          hidden
+          accept=".json,application/json"
+          aria-label="Выбрать файл задания или карты"
+        />
+        <button
+          id="open"
+          title="Открыть проект из JSON"
+          aria-label="Открыть проект"
+        >
+          <svg><use href="#folder" /></svg><span>Открыть</span>
+        </button>
+        <button
+          id="save"
+          title="Сохранить карту или чертёж"
+          aria-label="Сохранить карту"
+          data-valid
+          disabled
+        >
+          <svg><use href="#download" /></svg><span>Сохранить</span>
+        </button>
+        <button id="print" class="primary" data-valid disabled>
+          <svg><use href="#printer" /></svg>Печать
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="draft" aria-label="Чертёж листа">
+        <div class="canvas">
+          <div class="toolbar">
+            <div class="pages">
+              <button id="prevSheet" aria-label="Предыдущий лист" disabled>
+                <svg><use href="#left" /></svg>
+              </button>
+              <label class="chooser"
+                ><b id="sheetName">Лист 01</b><span id="ofTotal"></span
+                ><svg><use href="#chevron" /></svg
+                ><select id="sheet" aria-label="Номер листа"></select
+              ></label>
+              <button id="nextSheet" aria-label="Следующий лист" disabled>
+                <svg><use href="#right" /></svg>
+              </button>
+              <span id="sizes"></span>
+            </div>
+            <div class="zooms">
+              <button id="out" title="Уменьшить" aria-label="Уменьшить">
+                <svg><use href="#minus" /></svg>
+              </button>
+              <button id="scale" title="Масштаб 100%">100%</button>
+              <button id="in" title="Увеличить" aria-label="Увеличить">
+                <svg><use href="#plus" /></svg>
+              </button>
+              <button
+                id="center"
+                title="Вписать в окно"
+                aria-label="Вписать в окно"
+              >
+                <svg><use href="#fit" /></svg>
+              </button>
+            </div>
+          </div>
+          <div
+            class="viewport"
+            id="viewport"
+            tabindex="0"
+            role="region"
+            aria-label="Карта раскроя. Плюс и минус меняют масштаб, стрелки прокручивают чертёж."
+          >
+            <div class="drawing" id="drawing"></div>
+          </div>
+          <div class="key">
+            <div><i class="wood"></i>Детали</div>
+            <div><i class="hatched"></i>Остатки</div>
+            <div><i class="trimmed"></i>Обрезка</div>
+            <span id="pointer">Все размеры в мм</span>
+          </div>
+          <div class="warning" id="alert" role="alert" hidden></div>
+        </div>
+        <div class="underlay">
+          <div id="totals">
+            <button
+              class="yield"
+              id="accounting"
+              data-valid
+              disabled
+              title="Расход материала по всем листам"
+            >
+              <span class="ring"></span
+              ><span
+                ><strong id="yield">—</strong><small>В деталях</small></span
+              >
+            </button>
+            <div><strong id="nparts">—</strong><small>Деталей</small></div>
+            <div><strong id="ncuts">—</strong><small>Резов</small></div>
+            <div><strong id="metres">—</strong><small>Длина реза</small></div>
+            <button id="start" class="outline" data-valid disabled>
+              <svg><use href="#play" /></svg>По шагам
+            </button>
+          </div>
+          <div id="timeline" hidden>
+            <div class="playback">
+              <button id="prev" aria-label="Предыдущий рез">
+                <svg><use href="#left" /></svg>
+              </button>
+              <button id="auto" aria-label="Воспроизвести резы">
+                <svg><use href="#play" /></svg>
+              </button>
+              <button id="next" aria-label="Следующий рез">
+                <svg><use href="#right" /></svg>
+              </button>
+            </div>
+            <div class="sequence">
+              <div><b id="stepNumber"></b><span id="stepText"></span></div>
+              <input
+                id="step"
+                type="range"
+                min="1"
+                max="1"
+                value="1"
+                aria-label="Номер реза"
+              />
+            </div>
+            <button
+              id="finish"
+              aria-label="Вернуться к карте"
+              title="Вернуться к карте"
+            >
+              <svg><use href="#x" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <aside aria-label="Задание на раскрой">
+        <nav aria-label="Разделы редактора">
+          <button id="editTab" aria-pressed="true">Задание</button>
+          <button id="cutsTab" aria-pressed="false" data-valid disabled>
+            Порядок резов
+          </button>
+          <div class="history">
+            <button
+              id="undoEdit"
+              title="Отменить изменение (Ctrl+Z)"
+              aria-label="Отменить изменение"
+              disabled
+            >
+              <svg><use href="#undo" /></svg>
+            </button>
+            <button
+              id="redoEdit"
+              title="Повторить изменение (Ctrl+Y)"
+              aria-label="Повторить изменение"
+              disabled
+            >
+              <svg><use href="#undo" /></svg>
+            </button>
+          </div>
+        </nav>
+        <section id="edit" class="pane">
+          <div class="section-head">
+            <h2>Лист</h2>
+            <span>Размеры в мм</span>
+          </div>
+          <div class="stock">
+            <label
+              >Длина<input
+                id="width"
+                type="number"
+                min="1"
+                max="12000"
+                inputmode="numeric"
+            /></label>
+            <label
+              >Ширина<input
+                id="height"
+                type="number"
+                min="1"
+                max="12000"
+                inputmode="numeric"
+            /></label>
+            <label
+              >Пропил<input
+                id="kerf"
+                type="number"
+                min="0"
+                max="20"
+                inputmode="numeric"
+            /></label>
+            <label title="Обрезка с каждой стороны листа"
+              >Отступ<input
+                id="trim"
+                type="number"
+                min="0"
+                max="250"
+                inputmode="numeric"
+            /></label>
+          </div>
+          <div class="section-head list-head">
+            <h2>Детали</h2>
+            <span id="amount"></span>
+          </div>
+          <div class="columns" aria-hidden="true">
+            <span>Название</span><span>Длина</span><span>Ширина</span
+            ><span>Шт.</span
+            ><span title="Поворот на 90°"
+              ><svg><use href="#rotate" /></svg
+            ></span>
+          </div>
+          <div id="parts"></div>
+          <button id="add">
+            <svg><use href="#plus" /></svg>Добавить деталь
+          </button>
+          <p class="hint">
+            <svg><use href="#lock" /></svg
+            ><span
+              >Замок фиксирует направление волокон. Нажмите на него, чтобы
+              разрешить поворот.</span
+            >
+          </p>
+          <button id="offcuts" class="spares" data-valid disabled>
+            <svg><use href="#split" /></svg>Остатки и расход<span
+              id="remains"
+            ></span
+            ><svg><use href="#right" /></svg>
+          </button>
+        </section>
+        <section id="cuts" class="pane" hidden>
+          <div class="section-head">
+            <h2 id="pageTitle">Резы</h2>
+            <span>По порядку</span>
+          </div>
+          <p id="initial"></p>
+          <ol id="steps"></ol>
+          <p class="hint">
+            Отсчёт ведётся от левой или верхней кромки указанной заготовки.
+            Ширина пропила учтена после линии. Сверьте размеры и технологические
+            ограничения оборудования.
+          </p>
+        </section>
+        <footer>
+          <span id="state" role="status">Подготовка чертежа…</span
+          ><button id="info">Как считали?</button>
+        </footer>
+      </aside>
+    </main>
+    <dialog id="modal" aria-labelledby="caption">
+      <div class="content">
+        <button id="close" aria-label="Закрыть">
+          <svg><use href="#x" /></svg>
+        </button>
+        <h2 id="caption"></h2>
+        <div id="body"></div>
+      </div>
+    </dialog>
+    <div id="printout" aria-hidden="true"></div>
+    <noscript
+      >Для редактора нужен JavaScript. Консольная версия запускается через
+      python -m raskroy --help.</noscript
+    >
+  </body>
+</html>

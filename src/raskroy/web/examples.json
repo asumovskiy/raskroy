@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Тумба для винила",
+    "width": 2440,
+    "height": 1220,
+    "kerf": 3,
+    "trim": 10,
+    "parts": [
+      {"name": "Верх и дно", "width": 1188, "height": 392, "qty": 2, "rotate": false},
+      {"name": "Боковина", "width": 675, "height": 392, "qty": 2, "rotate": true},
+      {"name": "Перегородка", "width": 675, "height": 364, "qty": 2, "rotate": true},
+      {"name": "Полка", "width": 372, "height": 364, "qty": 2, "rotate": true},
+      {"name": "Фасад", "width": 671, "height": 368, "qty": 2, "rotate": false}
+    ]
+  },
+  {
+    "title": "Стеллаж в мастерскую",
+    "width": 2500,
+    "height": 1250,
+    "kerf": 4,
+    "trim": 12,
+    "parts": [
+      {"name": "Стойка", "width": 1850, "height": 450, "qty": 3, "rotate": false},
+      {"name": "Полка", "width": 720, "height": 435, "qty": 10, "rotate": true},
+      {"name": "Цоколь", "width": 720, "height": 110, "qty": 4, "rotate": true},
+      {"name": "Упор", "width": 430, "height": 140, "qty": 6, "rotate": true}
+    ]
+  },
+  {
+    "title": "Набор подносов",
+    "width": 800,
+    "height": 600,
+    "kerf": 3,
+    "trim": 5,
+    "parts": [
+      {"name": "Большой", "width": 450, "height": 310, "qty": 2, "rotate": false},
+      {"name": "Средний", "width": 330, "height": 220, "qty": 1, "rotate": true},
+      {"name": "Малый", "width": 200, "height": 155, "qty": 2, "rotate": true}
+    ]
+  },
+  {
+    "title": "Панели для витрины",
+    "width": 1525,
+    "height": 1000,
+    "kerf": 3,
+    "trim": 10,
+    "parts": [
+      {"name": "Задник", "width": 560, "height": 490, "qty": 1, "rotate": true},
+      {"name": "Панель", "width": 610, "height": 340, "qty": 1, "rotate": true},
+      {"name": "Основание", "width": 650, "height": 460, "qty": 1, "rotate": true},
+      {"name": "Боковина", "width": 260, "height": 510, "qty": 1, "rotate": true},
+      {"name": "Фасад", "width": 520, "height": 360, "qty": 1, "rotate": false},
+      {"name": "Полка", "width": 630, "height": 320, "qty": 1, "rotate": true}
+    ]
+  }
+]
