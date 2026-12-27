@@ -6,14 +6,14 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <meta name="theme-color" content="#142b46" />
+    <meta name="theme-color" content="#303c3b" />
     <meta
       name="description"
       content="Составьте карту раскроя листа с учётом пропила и направления волокон. Проверьте порядок резов, остатки и размеры деталей перед печатью."
     />
     <link rel="icon" href="./mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./paper.css" />
-    <title>Раскрой — карта листа и порядок резов</title>
+    <title>Раскрой · Карта листа и порядок резов</title>
     <script type="module" src="./workshop.js"></script>
   </head>
   <body>
@@ -75,7 +75,7 @@
       </symbol>
     </svg>
     <header>
-      <h1><img src="./mark.svg" alt="" width="38" height="38" />Раскрой</h1>
+      <h1><img src="./mark.svg" alt="" width="30" height="30" />Раскрой</h1>
       <div class="project">
         <input
           id="title"
@@ -120,7 +120,7 @@
         >
           <svg><use href="#download" /></svg><span>Сохранить</span>
         </button>
-        <button id="print" class="primary" data-valid disabled>
+        <button id="print" data-valid disabled>
           <svg><use href="#printer" /></svg>Печать
         </button>
       </div>
@@ -170,7 +170,7 @@
             <div class="drawing" id="drawing"></div>
           </div>
           <div class="key">
-            <div><i class="wood"></i>Детали</div>
+            <div><i class="piece"></i>Детали</div>
             <div><i class="hatched"></i>Остатки</div>
             <div><i class="trimmed"></i>Обрезка</div>
             <span id="pointer">Все размеры в мм</span>
@@ -186,10 +186,7 @@
               disabled
               title="Расход материала по всем листам"
             >
-              <span class="ring"></span
-              ><span
-                ><strong id="yield">—</strong><small>В деталях</small></span
-              >
+              <span><strong id="yield">—</strong><small>В деталях</small></span>
             </button>
             <div><strong id="nparts">—</strong><small>Деталей</small></div>
             <div><strong id="ncuts">—</strong><small>Резов</small></div>

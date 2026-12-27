@@ -1,0 +1,158 @@
+{
+  "format": "raskroy/1",
+  "job": {
+    "title": "Панели для витрины",
+    "width": 1525,
+    "height": 1000,
+    "kerf": 3,
+    "trim": 10,
+    "parts": [
+      {
+        "name": "Задник",
+        "width": 560,
+        "height": 490,
+        "qty": 1,
+        "rotate": true
+      },
+      {
+        "name": "Панель",
+        "width": 610,
+        "height": 340,
+        "qty": 1,
+        "rotate": true
+      },
+      {
+        "name": "Основание",
+        "width": 650,
+        "height": 460,
+        "qty": 1,
+        "rotate": true
+      },
+      {
+        "name": "Боковина",
+        "width": 260,
+        "height": 510,
+        "qty": 1,
+        "rotate": true
+      },
+      {
+        "name": "Фасад",
+        "width": 520,
+        "height": 360,
+        "qty": 1,
+        "rotate": false
+      },
+      {
+        "name": "Полка",
+        "width": 630,
+        "height": 320,
+        "qty": 1,
+        "rotate": true
+      }
+    ]
+  },
+  "sheets": [
+    {
+      "cuts": [
+        {
+          "source": 0,
+          "axis": "x",
+          "at": 460
+        },
+        {
+          "source": 1,
+          "axis": "y",
+          "at": 650
+        },
+        {
+          "source": 2,
+          "axis": "x",
+          "at": 320
+        },
+        {
+          "source": 5,
+          "axis": "y",
+          "at": 630
+        },
+        {
+          "source": 6,
+          "axis": "y",
+          "at": 340
+        },
+        {
+          "source": 9,
+          "axis": "x",
+          "at": 610
+        },
+        {
+          "source": 10,
+          "axis": "x",
+          "at": 490
+        },
+        {
+          "source": 13,
+          "axis": "y",
+          "at": 560
+        }
+      ],
+      "pieces": [
+        {
+          "source": 3,
+          "part": 3,
+          "turned": true
+        },
+        {
+          "source": 7,
+          "part": 6,
+          "turned": true
+        },
+        {
+          "source": 11,
+          "part": 2,
+          "turned": false
+        },
+        {
+          "source": 15,
+          "part": 1,
+          "turned": true
+        }
+      ]
+    },
+    {
+      "cuts": [
+        {
+          "source": 0,
+          "axis": "x",
+          "at": 520
+        },
+        {
+          "source": 1,
+          "axis": "y",
+          "at": 360
+        },
+        {
+          "source": 4,
+          "axis": "y",
+          "at": 260
+        },
+        {
+          "source": 5,
+          "axis": "x",
+          "at": 510
+        }
+      ],
+      "pieces": [
+        {
+          "source": 3,
+          "part": 5,
+          "turned": false
+        },
+        {
+          "source": 7,
+          "part": 4,
+          "turned": true
+        }
+      ]
+    }
+  ]
+}

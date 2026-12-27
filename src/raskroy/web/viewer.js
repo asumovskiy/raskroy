@@ -34,7 +34,6 @@ export function setDrawing(result) {
   $("ofTotal").textContent = `/ ${pad(s.sheets)}`;
   const pct = (100 * s.used) / s.area;
   $("yield").textContent = number(pct) + "%";
-  document.querySelector(".ring").style.setProperty("--used", pct + "%");
   $("ncuts").textContent = s.cuts;
   $("nparts").textContent = s.pieces;
   $("metres").textContent = number(s.distance / 1000, 2) + " м";

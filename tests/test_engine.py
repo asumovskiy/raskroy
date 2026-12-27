@@ -2,6 +2,7 @@ import json
 from dataclasses import replace
 from functools import cache
 from itertools import combinations
+from pathlib import Path
 
 import pytest
 from hypothesis import given, settings
@@ -121,6 +122,17 @@ def test_examples(index, count, proof):
     assert solve(job) == result
     assert len(result.plan.sheets) == count and result.proof == proof
     assert sum(len(s.pieces) for s in result.layouts) == job.count
+
+
+@pytest.mark.parametrize(("variant", "sheets", "length"), [("quick", 2, 7206), ("exact", 1, 6529)])
+def test_published_maps_replay_against_the_same_order(variant, sheets, length):
+    path = Path(__file__).resolve().parents[1] / "docs" / f"showcase-{variant}.json"
+    plan = read(path.read_bytes())
+    assert isinstance(plan, Plan)
+    layouts = verify(plan, job_from(examples()[3]))
+    assert len(layouts) == sheets
+    assert sum(len(layout.steps) for layout in layouts) == 12
+    assert sum(layout.distance for layout in layouts) == length
 
 
 def test_exact_search_recovers_layout_all_greedy_candidates_missed():
